@@ -8,14 +8,22 @@
 import SwiftUI
 
 struct ContentView: View {
+    
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        VStack(spacing:30){
+            let overview1 = WeatherOverview(location: "Chapel Hill", temperature: 45, feels_like: 43, low_temperature: 45, high_temperature: 79)
+            
+            WeatherSummaryView(overview:overview1)
+            HourlyRowView()
+            WeeklyRowView()
         }
-        .padding()
+        .padding(70)
+        .background(Image("ios_weather_app_bg")
+                .resizable()
+                .scaledToFill()
+                .ignoresSafeArea()
+            .frame(maxWidth: .infinity,maxHeight:.infinity))
     }
 }
 
